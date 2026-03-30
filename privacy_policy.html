@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Politique de Confidentialité — Studora</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary:    #102216;
+      --card:       #1C2D22;
+      --accent:     #13EC5B;
+      --danger:     #FB2C36;
+      --text:       #FFFFFF;
+      --text-sec:   #90A1B9;
+      --border:     rgba(255,255,255,0.06);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--primary);
+      color: var(--text);
+      font-family: 'Manrope', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ── Noise texture overlay ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Glow blob ── */
+    .blob {
+      position: fixed;
+      top: -120px;
+      right: -120px;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(19,236,91,0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Header ── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(16, 34, 22, 0.85);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--accent);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    .logo-text {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.3px;
+    }
+    .logo-text span { color: var(--accent); }
+
+    .header-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sec);
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 4px 12px;
+    }
+
+    /* ── Layout ── */
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 60px 24px 100px;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      margin-bottom: 56px;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent);
+      background: rgba(19,236,91,0.08);
+      border: 1px solid rgba(19,236,91,0.2);
+      border-radius: 20px;
+      padding: 5px 12px;
+      margin-bottom: 20px;
+    }
+    .hero-tag::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-sec);
+    }
+    .meta-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--text-sec);
+      opacity: 0.4;
+    }
+
+    /* ── Intro card ── */
+    .intro-card {
+      background: rgba(19,236,91,0.06);
+      border: 1px solid rgba(19,236,91,0.18);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 56px;
+      display: flex;
+      gap: 14px;
+    }
+    .intro-card .icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+    .intro-card p { font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.6; }
+    .intro-card strong { color: var(--accent); }
+
+    /* ── TOC ── */
+    .toc {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 56px;
+    }
+    .toc-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--text-sec);
+      margin-bottom: 16px;
+    }
+    .toc ol {
+      list-style: none;
+      counter-reset: toc-counter;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 24px;
+    }
+    @media (max-width: 500px) { .toc ol { grid-template-columns: 1fr; } }
+    .toc li {
+      counter-increment: toc-counter;
+    }
+    .toc a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-sec);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .toc a::before {
+      content: counter(toc-counter, decimal-leading-zero);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      opacity: 0.7;
+    }
+    .toc a:hover { color: var(--text); }
+
+    /* ── Sections ── */
+    .section {
+      margin-bottom: 48px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.5s forwards;
+    }
+    .section:nth-child(1)  { animation-delay: 0.05s; }
+    .section:nth-child(2)  { animation-delay: 0.10s; }
+    .section:nth-child(3)  { animation-delay: 0.15s; }
+    .section:nth-child(4)  { animation-delay: 0.20s; }
+    .section:nth-child(5)  { animation-delay: 0.25s; }
+    .section:nth-child(6)  { animation-delay: 0.30s; }
+    .section:nth-child(7)  { animation-delay: 0.35s; }
+    .section:nth-child(8)  { animation-delay: 0.40s; }
+    .section:nth-child(9)  { animation-delay: 0.45s; }
+    .section:nth-child(10) { animation-delay: 0.50s; }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .section-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(19,236,91,0.1);
+      border: 1px solid rgba(19,236,91,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .section h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.3px;
+    }
+
+    .section p {
+      color: rgba(255,255,255,0.75);
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+    .section p:last-child { margin-bottom: 0; }
+
+    /* ── Cards (data list) ── */
+    .data-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .data-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .data-card-icon { font-size: 18px; flex-shrink: 0; }
+    .data-card-body { }
+    .data-card-title { font-size: 13px; font-weight: 700; color: var(--text); }
+    .data-card-desc  { font-size: 12px; color: var(--text-sec); margin-top: 2px; }
+
+    /* ── Highlight box ── */
+    .highlight {
+      background: var(--card);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      padding: 16px 20px;
+      margin: 16px 0;
+    }
+    .highlight p { color: rgba(255,255,255,0.8); font-size: 14px; margin: 0; }
+
+    .highlight.danger {
+      border-left-color: var(--danger);
+    }
+
+    /* ── Simple list ── */
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.75);
+    }
+    .check-list li::before {
+      content: '✓';
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ── Contact card ── */
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .contact-card-info h3 { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .contact-card-info p  { font-size: 13px; color: var(--text-sec); }
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #000;
+      font-family: 'Manrope', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+    .contact-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+
+    /* ── Divider ── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 48px 0;
+    }
+
+    /* ── Footer ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 32px 24px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-sec);
+    }
+    footer strong { color: var(--accent); font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <div class="blob"></div>
+
+  <!-- Header -->
+  <header>
+    <a class="logo" href="#">
+      <div class="logo-icon">🎓</div>
+      <span class="logo-text">Studora</span>
+    </a>
+    <span class="header-badge">Politique de confidentialité</span>
+  </header>
+
+  <div class="wrapper">
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-tag">Légal &amp; Confidentialité</div>
+      <h1>Politique de<br><em>Confidentialité</em></h1>
+      <div class="hero-meta">
+        <span class="meta-item">Studora</span>
+        <span class="meta-dot"></span>
+        <span class="meta-item">Application mobile</span>
+        <span class="meta-dot"></span>
+        <span class="meta-item">Dernière mise à jour : 30 mars 2026</span>
+      </div>
+    </div>
+
+    <!-- Intro -->
+    <div class="intro-card">
+      <p>
+        Chez <strong>Studora</strong>, votre vie privée est une priorité.
+        Cette politique explique quelles données sont collectées, comment elles sont utilisées et quels sont vos droits.
+        <strong>Toutes vos données restent stockées localement sur votre appareil</strong> — aucune information personnelle n'est transmise à des serveurs externes.
+      </p>
+    </div>
+
+    <!-- TOC -->
+    <div class="toc">
+      <div class="toc-title">Table des matières</div>
+      <ol>
+        <li><a href="#s1">Données collectées</a></li>
+        <li><a href="#s2">Finalité de la collecte</a></li>
+        <li><a href="#s3">Stockage des données</a></li>
+        <li><a href="#s4">Partage des données</a></li>
+        <li><a href="#s5">Notifications</a></li>
+        <li><a href="#s6">Droits de l'utilisateur</a></li>
+        <li><a href="#s7">Sécurité</a></li>
+        <li><a href="#s8">Mineurs</a></li>
+        <li><a href="#s9">Modifications</a></li>
+        <li><a href="#s10">Contact</a></li>
+      </ol>
+    </div>
+
+    <!-- Sections -->
+    <div id="s1" class="section">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <h2>Données collectées</h2>
+      </div>
+      <p>Studora collecte uniquement les données que vous saisissez vous-même dans l'application. Aucune donnée n'est collectée automatiquement à votre insu.</p>
+      <div class="data-cards">
+        <div class="data-card">
+          <div class="data-card-body">
+            <div class="data-card-title">Prénom</div>
+            <div class="data-card-desc">Saisi lors de l'onboarding pour personnaliser l'accueil</div>
+          </div>
+        </div>
+        <div class="data-card">
+          <div class="data-card-body">
+            <div class="data-card-title">Finances</div>
+            <div class="data-card-desc">Transactions, montants, catégories, dates</div>
+          </div>
+        </div>
+        <div class="data-card">
+          <div class="data-card-body">
+            <div class="data-card-title">Scolarité</div>
+            <div class="data-card-desc">Matières, notes, coefficients, dates</div>
+          </div>
+        </div>
+        <div class="data-card">
+          <div class="data-card-body">
+            <div class="data-card-title">Planning</div>
+            <div class="data-card-desc">Événements, horaires, matières associées</div>
+          </div>
+        </div>
+        <div class="data-card">
+          <div class="data-card-body">
+            <div class="data-card-title">Habitudes</div>
+            <div class="data-card-desc">Titres, fréquences, séries de complétion</div>
+          </div>
+        </div>
+        <div class="data-card">
+          <div class="data-card-body">
+            <div class="data-card-title">Devoirs</div>
+            <div class="data-card-desc">Titres, descriptions, échéances, importance</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="s2" class="section">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <h2>Finalité de la collecte</h2>
+      </div>
+      <p>Les données que vous saisissez sont utilisées <strong>exclusivement</strong> pour le fonctionnement de l'application :</p>
+      <ul class="check-list">
+        <li>Afficher vos statistiques de budget et calculer vos moyennes scolaires</li>
+        <li>Gérer votre planning et vos événements hebdomadaires</li>
+        <li>Suivre la progression de vos habitudes et calculer vos séries (streaks)</li>
+        <li>Vous rappeler vos devoirs et événements via des notifications locales</li>
+        <li>Personnaliser l'interface avec votre prénom</li>
+      </ul>
+      <div class="highlight">
+        <p>📌 Aucune donnée n'est utilisée à des fins publicitaires, analytiques ou commerciales.</p>
+      </div>
+    </div>
+
+    <div id="s3" class="section">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <h2>Stockage des données</h2>
+      </div>
+      <p>Toutes vos données sont enregistrées <strong>localement sur votre appareil</strong> dans une base de données SQLite (fichier <code style="background:rgba(255,255,255,0.08); padding: 2px 6px; border-radius:4px; font-size:13px;">app.db</code>). Elles ne quittent jamais votre téléphone.</p>
+      <ul class="check-list">
+        <li>Aucun serveur distant ne reçoit vos données</li>
+        <li>Aucune synchronisation cloud n'est effectuée</li>
+        <li>Les données sont supprimées si vous désinstallez l'application</li>
+        <li>Vous pouvez supprimer manuellement la base depuis l'application</li>
+      </ul>
+    </div>
+
+    <div id="s4" class="section">
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <h2>Partage des données</h2>
+      </div>
+      <div class="highlight danger">
+        <p>🚫 Studora ne partage, ne vend, ne loue et ne transfère <strong>aucune donnée personnelle</strong> à des tiers, partenaires ou services externes.</p>
+      </div>
+      <p>L'application n'intègre aucun SDK de publicité, aucun outil d'analytics tiers (Google Analytics, Firebase, etc.) et aucune bibliothèque de tracking.</p>
+    </div>
+
+    <div id="s5" class="section">
+      <div class="section-header">
+        <div class="section-num">05</div>
+        <h2>Notifications locales</h2>
+      </div>
+      <p>Studora peut envoyer des <strong>notifications locales</strong> (entièrement générées sur votre appareil) pour :</p>
+      <ul class="check-list">
+        <li>Vous rappeler un événement planifié à l'heure prévue</li>
+        <li>Vous alerter 2 heures et 15 minutes avant une échéance de devoir</li>
+        <li>Vous rappeler quotidiennement vos habitudes (20h, si activé)</li>
+      </ul>
+      <p>Ces notifications ne transmettent aucune donnée à l'extérieur. Vous pouvez les désactiver à tout moment depuis les paramètres de votre appareil ou lors de l'onboarding.</p>
+    </div>
+
+    <div id="s6" class="section">
+      <div class="section-header">
+        <div class="section-num">06</div>
+        <h2>Vos droits</h2>
+      </div>
+      <p>Conformément au RGPD et aux lois applicables, vous disposez des droits suivants :</p>
+      <ul class="check-list">
+        <li><strong>Droit d'accès</strong> — toutes vos données sont consultables directement dans l'application</li>
+        <li><strong>Droit de rectification</strong> — vous pouvez modifier ou corriger toute donnée à tout moment</li>
+        <li><strong>Droit à l'effacement</strong> — vous pouvez supprimer n'importe quelle entrée, ou effacer toute la base depuis l'application</li>
+        <li><strong>Droit à la portabilité</strong> — vos données restant en local, elles sont directement accessibles sur votre appareil</li>
+      </ul>
+    </div>
+
+    <div id="s7" class="section">
+      <div class="section-header">
+        <div class="section-num">07</div>
+        <h2>Sécurité</h2>
+      </div>
+      <p>Bien que Studora ne transmette aucune donnée en ligne, nous prenons la sécurité locale au sérieux :</p>
+      <ul class="check-list">
+        <li>La base de données est stockée dans le répertoire privé de l'application, inaccessible aux autres apps</li>
+        <li>Les contraintes d'intégrité SQL (clés étrangères, CHECK) protègent la cohérence des données</li>
+        <li>La sécurité de l'accès physique à votre appareil relève de votre responsabilité (code PIN, biométrie, etc.)</li>
+      </ul>
+    </div>
+
+    <div id="s8" class="section">
+      <div class="section-header">
+        <div class="section-num">08</div>
+        <h2>Mineurs</h2>
+      </div>
+      <p>Studora est une application destinée aux <strong>étudiants et jeunes adultes</strong>. Elle ne cible pas spécifiquement les enfants de moins de 13 ans.</p>
+      <p>Dans la mesure où aucune donnée n'est collectée ni transmise à des serveurs, l'application ne présente pas de risque particulier pour les mineurs. Toutefois, son usage par des enfants de moins de 13 ans doit se faire sous supervision parentale.</p>
+    </div>
+
+    <div id="s9" class="section">
+      <div class="section-header">
+        <div class="section-num">09</div>
+        <h2>Modifications de la politique</h2>
+      </div>
+      <p>Cette politique de confidentialité peut être mise à jour ponctuellement pour refléter les évolutions de l'application ou les exigences légales. La date de dernière mise à jour est indiquée en haut de ce document.</p>
+      <p>En cas de modification substantielle, une notification sera affichée dans l'application lors de votre prochaine connexion.</p>
+    </div>
+
+    <hr class="divider" />
+
+    <div id="s10" class="section">
+      <div class="section-header">
+        <div class="section-num">10</div>
+        <h2>Nous contacter</h2>
+      </div>
+      <p>Pour toute question relative à cette politique ou à vos données personnelles, n'hésitez pas à nous contacter.</p>
+      <div class="contact-card">
+        <div class="contact-card-info">
+          <h3>Équipe Studora</h3>
+          <p>Réponse sous 48h — données personnelles &amp; confidentialité</p>
+        </div>
+        <a class="contact-btn" href="mailto:maximerobin.studio@gmail.com">Nous écrire</a>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>© 2026 <strong>Studora</strong> — Tous droits réservés · Politique de confidentialité</p>
+  </footer>
+
+</body>
+</html>
